@@ -52,7 +52,7 @@ void capturePlayer(unsigned scene, const std::byte* object) {
     nextProfileSample = now + 500;
     if (scene == 1) {
         guestSession = false;
-    } else if (scene != 2) {
+    } else if (scene != 2 && scene != 12) {
         // Entry can still contain placeholder or previous-session account data.
         if (guestSession) {
             line = "Playing as Guest";
@@ -117,7 +117,7 @@ template <unsigned Index>
 void __fastcall tick(void* object, void*) {
     const auto* bytes = static_cast<const std::byte*>(object);
     unsigned scene = Index + 1, song = 0;
-    if constexpr (Index == 5 || Index == 6) scene = Index + 5;
+    if constexpr (Index >= 5) scene = Index + 5;
     if constexpr (Index == 1) {
         const auto entry = *reinterpret_cast<const unsigned*>(
             bytes + activeProfile->stateOffset);
@@ -176,7 +176,7 @@ bool install(std::byte* image, const GameProfile& profile) {
         reinterpret_cast<void*>(tick<0>), reinterpret_cast<void*>(tick<1>),
         reinterpret_cast<void*>(tick<2>), reinterpret_cast<void*>(tick<3>),
         reinterpret_cast<void*>(tick<4>), reinterpret_cast<void*>(tick<5>),
-        reinterpret_cast<void*>(tick<6>)};
+        reinterpret_cast<void*>(tick<6>), reinterpret_cast<void*>(tick<7>)};
     activeProfile = &profile;
     gameImage = image;
     for (unsigned i = 0; i < std::size(slots); ++i)

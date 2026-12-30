@@ -11,7 +11,7 @@ struct GameProfile {
     const char* version;
     const char* icon;
     unsigned timestamp, imageSize;
-    std::array<SceneSlot, 7> slots;
+    std::array<SceneSlot, 8> slots;
     unsigned stateOffset, playingState, chartOffset;
     unsigned scoreManager, scorePlayer, scoreData, earnedScore, lostScore;
     unsigned playerName, alternateName, playerLevel, playerRating;

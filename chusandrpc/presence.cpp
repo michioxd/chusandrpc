@@ -300,7 +300,8 @@ std::string activity(unsigned snapshot, const Song& song, unsigned score,
         "Starting up",      "Title screen",    "Entry",
         "Selecting a song", "Playing",         "Results",
         "Preparing a song", "In game",         "Login Challenge",
-        "Login Bonus",      "Selecting a map", "Selecting a ticket"};
+        "Login Bonus",      "Selecting a map", "Selecting a ticket",
+        "Service Mode"};
     const auto scene = snapshot & 255;
     std::string details(scenes[scene]);
     std::string state;
