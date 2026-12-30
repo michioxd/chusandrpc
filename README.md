@@ -2,8 +2,6 @@
 
 Discord Rich Presence for **CHUNITHM (chusan)**. Shows the current screen, song, difficulty, score.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1af160e3-733d-4e22-82c2-b02b23e80e39" />
-
 ## Supported versions
 
 Currently only Mate (2.50.00) and Mate PLUS (2.55.00) are supported. Other versions may work, but are untested.
