@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag against CMake version
+        shell: pwsh
+        run: |
+          $cmake = Get-Content CMakeLists.txt -Raw
+          if ($cmake -notmatch '(?m)^project\(chusandrpc VERSION (\d+\.\d+\.\d+)\b') {
+            throw 'Cannot find the project version in CMakeLists.txt.'
+          }
+          if ($env:GITHUB_REF_NAME -cne "v$($Matches[1])") {
+            throw "Tag $env:GITHUB_REF_NAME does not match CMake version $($Matches[1])."
+          }
+
+      - name: Configure Win32
+        run: cmake -S . -B build -A Win32 -DSTATIC_MSVC_RUNTIME=ON
+
+      - name: Build Release
+        run: cmake --build build --config Release --target chusandrpc
+
+      - name: Package release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path package | Out-Null
+          Copy-Item -LiteralPath build/Release/chusandrpc.dll, build/Release/chusandrpc.example.ini, README.md, LICENSE -Destination package
+          Push-Location package
+          cmake -E tar cf "../chusandrpc-$env:GITHUB_REF_NAME-win32.zip" --format=zip -- chusandrpc.dll chusandrpc.example.ini README.md LICENSE
+          Pop-Location
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME "chusandrpc-$env:GITHUB_REF_NAME-win32.zip" --verify-tag --generate-notes
